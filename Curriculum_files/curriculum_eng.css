@@ -65,6 +65,10 @@ body {
 
 /* Printing: never split a row across pages; repeat table headers on each page. */
 @media print {
+    input[type=button] { display: none; }
+    body, table { font-size: 12px; } /* tables do not inherit it in quirks mode */
+    /* Keep a section title with the table that follows it. */
+    table:has(+ table) { break-after: avoid; }
     tr, th, td { break-inside: avoid; page-break-inside: avoid; }
     thead { display: table-header-group; }
 }
