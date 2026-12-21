@@ -225,6 +225,12 @@
                 <td>About 1,700 tests, 68% coverage of the hand-written code, CI on Windows, Linux and macOS; about 70 defects found by tests, including a wrong ABI on 724 methods.</td>
             </tr>
             <tr>
+                <td><a href="https://github.com/gtksharp4/Gtk4.Windows.Forms">Gtk4.Windows.Forms</a>: WinForms emulator from GTK 3 to GTK 4 (open source)</td>
+                <td>Move an untested GTK 3 implementation of System.Windows.Forms to GTK 4, which removed 704 of the 1,322 public GTK 3 types.</td>
+                <td>Had the AI write characterisation tests against real WinForms behaviour before touching the toolkit; measured the API surface with a reflection-based diff tool; migrated in small, measured commits; used the GTK 3 build as a side-by-side oracle for whole forms.</td>
+                <td>About 3,850 tests, 92.3% of WinForms types present (every missing one a declared non-goal), no NotImplementedException left, WinForms-style dialogs, web hosting and a UI automation package for consumers.</td>
+            </tr>
+            <tr>
                 <td><a href="https://github.com/gtksharp4/Gtk4.Wpf">Gtk4.Wpf</a> (open source)</td>
                 <td>Run WPF and WinUI 3 applications on Windows, Linux and macOS.</td>
                 <td>Defined the goals and plans; parallel Claude Code workflows with separate review and coding models.</td>
@@ -295,7 +301,7 @@
                                 Multi-agent orchestration: splitting written implementation plans into parallel workflows on isolated git worktrees, with separate models for planning/review and for coding, and tests as the gate before merging. Roles split into orchestrator, coder, reviewer and independent auditor; parallelism kept to about five agents to control merge and review load.
                             </li>
                             <li>
-                                Verification-first AI development: tests as the oracle, using recorded outputs of the legacy system, differential tests against reference implementations, fuzzing and independent re-runs, never an agent's own report. Runtime diagnostics treated as bugs, coverage of hand-written code used as a map rather than a target, and the suite run on every platform shipped.
+                                Verification-first AI development: tests as the oracle, using recorded outputs of the legacy system, differential tests against reference implementations, fuzzing and independent re-runs, never an agent's own report. Runtime diagnostics treated as bugs, coverage of hand-written code used as a map rather than a target, and the suite run on every platform shipped. Characterisation tests written before changing the platform, and the previous build kept as a side-by-side oracle.
                             </li>
                             <li>
                                 Licence-aware porting: clean-room process that keeps the sessions that read GPL code apart from the agents that write code, with the source and commit of every ported file recorded.
@@ -304,10 +310,10 @@
                                 MCP (Model Context Protocol): development of MCP servers in C# that let AI agents run .NET tools.
                             </li>
                             <li>
-                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results; plans kept as files with exit criteria, and decisions kept in file-based agent memory; root cause found before patching, and failed fixes reverted rather than stacked.
+                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results; plans kept as files with exit criteria, and decisions kept in file-based agent memory; root cause found before patching, and failed fixes reverted rather than stacked; agents forbidden to weaken or delete tests to make a build pass.
                             </li>
                             <li>
-                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and published articles on <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">making AI agents work with the discipline of a principal engineer</a>, on <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">porting a C++ PDF viewer to cross-platform C# with AI agents</a> and on <a href="https://www.c-sharpcorner.com/article/from-run-the-sample-and-look-at-it-to-1-700-tests-porting-gtksharp-to-gtk-4-with-an-ai-pair">porting GtkSharp to GTK 4 with an AI pair</a>.
+                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and published articles on <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">making AI agents work with the discipline of a principal engineer</a>, on <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">porting a C++ PDF viewer to cross-platform C# with AI agents</a>, on <a href="https://www.c-sharpcorner.com/article/from-run-the-sample-and-look-at-it-to-1-700-tests-porting-gtksharp-to-gtk-4-with-an-ai-pair">porting GtkSharp to GTK 4 with an AI pair</a> and on <a href="https://www.c-sharpcorner.com/article/from-an-untested-gtk-3-port-to-a-tested-gtk-4-library-upgrading-a-winforms-emulator-with-ai-assistance">upgrading a WinForms emulator from GTK 3 to GTK 4 with AI assistance</a>.
                             </li>
                         </ul>
                     </li>
@@ -2138,6 +2144,19 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td>
+                            2026
+                        </td>
+                        <td>
+                            From an Untested GTK 3 Port to a Tested GTK 4 Library: Upgrading a WinForms Emulator with AI Assistance
+                        </td>
+                        <td>
+                            <a href="https://www.c-sharpcorner.com/article/from-an-untested-gtk-3-port-to-a-tested-gtk-4-library-upgrading-a-winforms-emulator-with-ai-assistance">
+                                https://www.c-sharpcorner.com/article/from-an-untested-gtk-3-port-to-a-tested-gtk-4-library-upgrading-a-winforms-emulator-with-ai-assistance
+                            </a>
+                        </td>
+                    </tr>
                     <tr>
                         <td>
                             2026
