@@ -219,6 +219,12 @@
                 <td>Pure C# engine (about 105,000 lines, more than 4,500 tests) in three days instead of an estimated 8 to 11 months; GTK 4 build for Linux and macOS, CI on three platforms, PDF form filling added.</td>
             </tr>
             <tr>
+                <td><a href="https://github.com/gtksharp4/GtkSharp4">GtkSharp4</a>: GtkSharp to GTK 4 (open source)</td>
+                <td>Move a 25-year-old C# binding for GTK 3, with no tests, to GTK 4.22, where most binding defects compile cleanly and fail only at runtime.</td>
+                <td>Planned the migration with the AI (numbered decisions, blocking verifications, a gate per phase); wrote a new .gir-based generator; turned "run the sample and look at it" into an xUnit suite against a real GTK runtime; drove coverage sweeps and root-cause fixes.</td>
+                <td>About 1,700 tests, 68% coverage of the hand-written code, CI on Windows, Linux and macOS; about 70 defects found by tests, including a wrong ABI on 724 methods.</td>
+            </tr>
+            <tr>
                 <td><a href="https://github.com/gtksharp4/Gtk4.Wpf">Gtk4.Wpf</a> (open source)</td>
                 <td>Run WPF and WinUI 3 applications on Windows, Linux and macOS.</td>
                 <td>Defined the goals and plans; parallel Claude Code workflows with separate review and coding models.</td>
@@ -289,7 +295,7 @@
                                 Multi-agent orchestration: splitting written implementation plans into parallel workflows on isolated git worktrees, with separate models for planning/review and for coding, and tests as the gate before merging. Roles split into orchestrator, coder, reviewer and independent auditor; parallelism kept to about five agents to control merge and review load.
                             </li>
                             <li>
-                                Verification-first AI development: tests as the oracle, using recorded outputs of the legacy system, differential tests against reference implementations, fuzzing and independent re-runs, never an agent's own report.
+                                Verification-first AI development: tests as the oracle, using recorded outputs of the legacy system, differential tests against reference implementations, fuzzing and independent re-runs, never an agent's own report. Runtime diagnostics treated as bugs, coverage of hand-written code used as a map rather than a target, and the suite run on every platform shipped.
                             </li>
                             <li>
                                 Licence-aware porting: clean-room process that keeps the sessions that read GPL code apart from the agents that write code, with the source and commit of every ported file recorded.
@@ -298,10 +304,10 @@
                                 MCP (Model Context Protocol): development of MCP servers in C# that let AI agents run .NET tools.
                             </li>
                             <li>
-                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results; plans kept as files with exit criteria, and decisions kept in file-based agent memory.
+                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results; plans kept as files with exit criteria, and decisions kept in file-based agent memory; root cause found before patching, and failed fixes reverted rather than stacked.
                             </li>
                             <li>
-                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and published articles on <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">making AI agents work with the discipline of a principal engineer</a> and on <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">porting a C++ PDF viewer to cross-platform C# with AI agents</a>.
+                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and published articles on <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">making AI agents work with the discipline of a principal engineer</a>, on <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">porting a C++ PDF viewer to cross-platform C# with AI agents</a> and on <a href="https://www.c-sharpcorner.com/article/from-run-the-sample-and-look-at-it-to-1-700-tests-porting-gtksharp-to-gtk-4-with-an-ai-pair">porting GtkSharp to GTK 4 with an AI pair</a>.
                             </li>
                         </ul>
                     </li>
@@ -2132,6 +2138,19 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td>
+                            2026
+                        </td>
+                        <td>
+                            From &quot;run the sample and look at it&quot; to 1,700 tests: porting GtkSharp to GTK 4 with an AI pair
+                        </td>
+                        <td>
+                            <a href="https://www.c-sharpcorner.com/article/from-run-the-sample-and-look-at-it-to-1-700-tests-porting-gtksharp-to-gtk-4-with-an-ai-pair">
+                                https://www.c-sharpcorner.com/article/from-run-the-sample-and-look-at-it-to-1-700-tests-porting-gtksharp-to-gtk-4-with-an-ai-pair
+                            </a>
+                        </td>
+                    </tr>
                     <tr>
                         <td>
                             2026
