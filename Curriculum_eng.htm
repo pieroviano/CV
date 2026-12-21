@@ -167,7 +167,7 @@
             <tr>
                 <td>
                     <p>
-                        Senior .NET and cloud engineer with more than 25 years of experience. I design, modernize and deploy .NET applications, and I use AI agents every day to do it faster, with tests and human review at every step. Recently I used Claude Code to upgrade 15 microservices from .NET 8 to .NET 10 and deploy them to Kubernetes in less than a month, work I estimated at 4 to 6 months by hand.
+                        Senior .NET and cloud engineer with more than 25 years of experience. I design, modernize and deploy .NET applications, and I use AI agents every day to do it faster, with tests and human review at every step. Recently I used Claude Code to upgrade 15 microservices from .NET 8 to .NET 10 and deploy them to Kubernetes in less than a month, work I estimated at 4 to 6 months by hand. In three days I also replaced the C++ engine of a PDF viewer with a cross-platform C# engine, a port I had planned at 8 to 11 months.
                     </p>
                     <p>
                         I build cloud-based applications on AWS with Docker and Kubernetes, using microservice architectures focused on reliability, performance and automated deployment. I also have deep knowledge of older technologies (WPF, Windows Forms, Web Forms, WCF, Visual Basic 6, C++ and Java), which helps me modernize legacy systems safely.
@@ -211,6 +211,12 @@
                 <td>Replace Exchange Web Services (EWS), which Microsoft is retiring in Exchange Online.</td>
                 <td>Used Claude Code extensively for the migration.</td>
                 <td>Integration based on Microsoft Graph, the API recommended by Microsoft.</td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/pieroviano/PdfViewerLibrary">PdfViewerLibrary</a>: C++ to cross-platform C# (open source)</td>
+                <td>Replace the Windows-only C++/CLI engine (xpdf) of a WinForms PDF viewer with a managed engine for Windows, Linux and macOS.</td>
+                <td>Wrote the plan with exit criteria and clean-room licensing rules; ran waves of parallel Claude Code agents (Opus to plan, review and audit, Sonnet to code) on separate git worktrees; checked every phase against the recorded outputs of the old engine.</td>
+                <td>Pure C# engine (about 105,000 lines, more than 4,500 tests) in three days instead of an estimated 8 to 11 months; GTK 4 build for Linux and macOS, CI on three platforms, PDF form filling added.</td>
             </tr>
             <tr>
                 <td><a href="https://github.com/gtksharp4/Gtk4.Wpf">Gtk4.Wpf</a> (open source)</td>
@@ -280,16 +286,22 @@
                                 Large-scale modernization: framework upgrades, API migrations and legacy conversions carried out with AI agents, while keeping ownership of architecture, review and final decisions.
                             </li>
                             <li>
-                                Multi-agent orchestration: splitting written implementation plans into parallel workflows on isolated git worktrees, with separate models for planning/review and for coding, and tests as the gate before merging.
+                                Multi-agent orchestration: splitting written implementation plans into parallel workflows on isolated git worktrees, with separate models for planning/review and for coding, and tests as the gate before merging. Roles split into orchestrator, coder, reviewer and independent auditor; parallelism kept to about five agents to control merge and review load.
+                            </li>
+                            <li>
+                                Verification-first AI development: tests as the oracle, using recorded outputs of the legacy system, differential tests against reference implementations, fuzzing and independent re-runs, never an agent's own report.
+                            </li>
+                            <li>
+                                Licence-aware porting: clean-room process that keeps the sessions that read GPL code apart from the agents that write code, with the source and commit of every ported file recorded.
                             </li>
                             <li>
                                 MCP (Model Context Protocol): development of MCP servers in C# that let AI agents run .NET tools.
                             </li>
                             <li>
-                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results.
+                                AI governance and quality: writing engineering rules for coding agents (CLAUDE.md, Copilot instructions) that require evidence before changes, focused commits, regression tests and verified results; plans kept as files with exit criteria, and decisions kept in file-based agent memory.
                             </li>
                             <li>
-                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and a <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">published article</a> on making AI agents work with the discipline of a principal engineer.
+                                Team enablement: knowledge sharing and training sessions for colleagues, a guild presentation and published articles on <a href="https://www.c-sharpcorner.com/article/how-to-teach-your-ai-to-work-as-a-real-principal-engineer">making AI agents work with the discipline of a principal engineer</a> and on <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">porting a C++ PDF viewer to cross-platform C# with AI agents</a>.
                             </li>
                         </ul>
                     </li>
@@ -2120,6 +2132,19 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td>
+                            2026
+                        </td>
+                        <td>
+                            From C++ to Cross-Platform C#: Porting a PDF Viewer with AI-Assisted Development
+                        </td>
+                        <td>
+                            <a href="https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development">
+                                https://www.c-sharpcorner.com/article/from-cpp-to-cross-platform-c-sharp-porting-a-pdf-viewer-with-ai-assisted-development
+                            </a>
+                        </td>
+                    </tr>
                     <tr>
                         <td>
                             2026
